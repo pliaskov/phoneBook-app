@@ -61,12 +61,39 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
         return new BCryptPasswordEncoder();
     }
 
+    // @Override
+    // protected void configure(HttpSecurity http) throws Exception {
+    // http.cors().and().csrf().disable()
+    // .sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS).and()
+    // .authorizeRequests()
+    // .antMatchers("/api/auth/**").permitAll()
+    // .anyRequest().authenticated();
+
+    // http.addFilterBefore(authenticationJwtTokenFilter(),
+    // UsernamePasswordAuthenticationFilter.class);
+    // }
+
     @Override
     protected void configure(HttpSecurity http) throws Exception {
         http.cors().and().csrf().disable()
                 .sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS).and()
                 .authorizeRequests()
+                // Allow unauthenticated access to auth endpoints
                 .antMatchers("/api/auth/**").permitAll()
+                // Allow unauthenticated access to frontend static resources and root
+                .antMatchers(
+                        "/",
+                        "/index.html",
+                        "/static/**",
+                        "/js/**",
+                        "/css/**",
+                        "/favicon.ico",
+                        "/manifest.json",
+                        "/login",
+                        "/dashboard",
+                        "/uploads/**")
+                .permitAll()
+                // All other requests require authentication
                 .anyRequest().authenticated();
 
         http.addFilterBefore(authenticationJwtTokenFilter(), UsernamePasswordAuthenticationFilter.class);

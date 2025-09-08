@@ -93,7 +93,7 @@ function App() {
                 <Navigate to="/login" />
               } 
             />
-            <Route path="/" element={<Navigate to="/dashboard" />} />
+            <Route path="/" element={<Navigate to={isAuthenticated ? "/dashboard" : "/login"} />} />
           </Routes>
         </main>
       </div>
